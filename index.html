@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation — Arjun & Priya</title>
+  <meta name="description" content="You're cordially invited to celebrate the union of Arjun & Priya. Join us for an evening of love, laughter, and happily ever after." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Wedding Invitation — Arjun & Priya" />
+  <meta property="og:description" content="You're cordially invited to celebrate the union of Arjun & Priya." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>💍</text></svg>">
+</head>
+<body class="no-scroll">
+
+  <!-- ======================== ENTRANCE COVER ======================== -->
+  <div id="entrance-cover">
+    <div class="door-left"></div>
+    <div class="door-right"></div>
+    <div class="door-center-line"></div>
+    <div class="door-arch-top"></div>
+    <div class="door-arch-bottom"></div>
+
+    <button class="seal-btn" id="seal-btn" aria-label="Tap to open invitation">
+      <span class="seal-monogram">A&P</span>
+      <span class="seal-text">Tap to Open</span>
+    </button>
+  </div>
+
+  <!-- ======================== AUDIO ELEMENT ======================== -->
+  <audio id="bg-music" preload="metadata" loop>
+    <source src="assets/audio/ishq-hai-mismatched-season-3-netflix-original-karaoke-with-lyrics-1_iMlhYu9e.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- ======================== FLOATING MUSIC TOGGLE ======================== -->
+  <button class="music-toggle" id="music-toggle" aria-label="Toggle music">
+    <div class="music-bars">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+  </button>
+
+  <!-- ======================== MAIN INVITATION ======================== -->
+  <main id="invitation">
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="hero">
+      <div class="hero-bg-pattern"></div>
+      <canvas id="particles-canvas"></canvas>
+
+      <div class="hero-content">
+        <p class="hero-pre">Together with their families</p>
+        <h1 class="hero-names">
+          Arjun
+          <span class="hero-ampersand">&</span>
+          Priya
+        </h1>
+        <p class="hero-tagline">Request the honour of your gracious presence</p>
+        <p class="hero-date-preview">December 15, 2026</p>
+      </div>
+
+      <div class="scroll-indicator">
+        <span></span>
+        <p>Scroll</p>
+      </div>
+    </section>
+
+
+    <!-- ===== THE COUPLE ===== -->
+    <section id="couple-section" class="section-pad">
+      <div class="container">
+        <p class="section-label reveal">Meet the Couple</p>
+        <h2 class="section-title reveal reveal-delay-1">Two Souls, One Heart</h2>
+
+        <div class="ornament reveal reveal-delay-2">
+          <span class="ornament-icon">✦</span>
+        </div>
+
+        <div class="couple-profile reveal reveal-delay-3">
+          <div class="couple-image-container">
+            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Arjun and Priya" class="couple-image" />
+            <div class="couple-image-frame"></div>
+          </div>
+          <p class="couple-bio">"We are so excited to start this new journey together and we couldn't imagine doing it without our closest friends and family by our side. Thank you for your endless love and support."</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== SCRATCH TO REVEAL DATE ===== -->
+    <section id="scratch-section" class="section-pad">
+      <div class="container">
+        <p class="section-label reveal">Save the Date</p>
+        <h2 class="section-title reveal reveal-delay-1">Scratch to Reveal</h2>
+        <p class="section-subtitle reveal reveal-delay-2">Gently scratch below to unveil the wedding date</p>
+
+        <div class="scratch-container reveal reveal-delay-3" id="scratch-card">
+          <div class="scratch-reveal">
+            <span class="date-day">15</span>
+            <span class="date-month-year">December 2026</span>
+            <span class="date-weekday">Tuesday</span>
+            <span class="date-time">🕐 Ceremony begins at 6:00 PM</span>
+          </div>
+          <canvas id="scratch-canvas"></canvas>
+        </div>
+
+        <p class="scratch-hint reveal reveal-delay-4">✨ Use your finger or cursor to scratch</p>
+      </div>
+    </section>
+
+
+    <!-- ===== COUNTDOWN TIMER ===== -->
+    <section id="countdown-section" class="section-pad">
+      <div class="container">
+        <p class="section-label reveal">The Big Day</p>
+        <h2 class="section-title reveal reveal-delay-1">Counting Down to Forever</h2>
+
+        <div class="ornament reveal reveal-delay-2">
+          <span class="ornament-icon">✦</span>
+        </div>
+
+        <div class="countdown-grid">
+          <div class="countdown-box reveal reveal-delay-1">
+            <span class="countdown-num" id="cd-days">00</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-box reveal reveal-delay-2">
+            <span class="countdown-num" id="cd-hours">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-box reveal reveal-delay-3">
+            <span class="countdown-num" id="cd-minutes">00</span>
+            <span class="countdown-label">Minutes</span>
+          </div>
+          <div class="countdown-box reveal reveal-delay-4">
+            <span class="countdown-num" id="cd-seconds">00</span>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== EVENT TIMELINE ===== -->
+    <section id="timeline-section" class="section-pad">
+      <div class="container">
+        <p class="section-label reveal">Wedding Day</p>
+        <h2 class="section-title reveal reveal-delay-1">Order of Celebrations</h2>
+        <p class="section-subtitle reveal reveal-delay-2">Join us through every beautiful moment</p>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <p class="timeline-time">4:00 PM</p>
+            <h3 class="timeline-event">Guest Arrival & Welcome</h3>
+            <p class="timeline-desc">Arrive and be welcomed with refreshments, music, and warm smiles.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <p class="timeline-time">5:00 PM</p>
+            <h3 class="timeline-event">Baraat Procession</h3>
+            <p class="timeline-desc">The groom's grand procession with music, dance, and joyful celebrations.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <p class="timeline-time">6:00 PM</p>
+            <h3 class="timeline-event">Wedding Ceremony</h3>
+            <p class="timeline-desc">The sacred rituals and vows that bind two souls together forever.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <p class="timeline-time">7:30 PM</p>
+            <h3 class="timeline-event">Dinner & Reception</h3>
+            <p class="timeline-desc">A grand feast celebrating love, featuring exquisite multi-cuisine dining.</p>
+          </div>
+          <div class="timeline-item reveal">
+            <p class="timeline-time">9:00 PM</p>
+            <h3 class="timeline-event">Dance & Celebrations</h3>
+            <p class="timeline-desc">Let loose on the dance floor and celebrate the newlyweds!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== VENUE DETAILS ===== -->
+    <section id="venue-section" class="section-pad">
+      <div class="container">
+        <p class="section-label reveal">Where</p>
+        <h2 class="section-title reveal reveal-delay-1">The Venue</h2>
+
+        <div class="ornament reveal reveal-delay-2">
+          <span class="ornament-icon">✦</span>
+        </div>
+
+        <div class="venue-card reveal reveal-delay-3">
+          <div class="venue-icon">🏛️</div>
+          <h3 class="venue-name">Effotel by Sayaji</h3>
+          <p class="venue-address">
+            R city Mall, Viya Nagar, Vishrambag, Sangli Miraj Kupwad, Maharashtra 416415
+          </p>
+          <a href="https://maps.app.goo.gl/nYXFdbWT8M8rjNrL7"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="venue-map-btn"
+             id="venue-map-link">
+            📍 View on Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== DRESS CODE ===== -->
+    <section id="dresscode-section" class="section-pad">
+      <div class="container">
+        <p class="section-label reveal">Attire</p>
+        <h2 class="section-title reveal reveal-delay-1">Dress Code</h2>
+        <p class="section-subtitle reveal reveal-delay-2">We'd love for you to join us in the spirit of the celebration</p>
+
+        <div class="dresscode-grid">
+          <div class="dresscode-card reveal reveal-delay-1">
+            <div class="dresscode-icon">🤵</div>
+            <h3 class="dresscode-title">For Him</h3>
+            <p class="dresscode-desc">Traditional Sherwani or Formal Indo-Western in emerald, navy, or ivory tones.</p>
+          </div>
+          <div class="dresscode-card reveal reveal-delay-2">
+            <div class="dresscode-icon">👗</div>
+            <h3 class="dresscode-title">For Her</h3>
+            <p class="dresscode-desc">Elegant Saree or Lehenga in jewel tones — emerald, deep red, or royal purple.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== PRE-WEDDING EVENTS ===== -->
+    <section id="prewedding-section" class="section-pad">
+      <div class="container">
+        <p class="section-label reveal">Join the Festivities</p>
+        <h2 class="section-title reveal reveal-delay-1">Pre-Wedding Events</h2>
+        <p class="section-subtitle reveal reveal-delay-2">The celebrations begin before the big day!</p>
+
+        <div class="prewedding-cards reveal reveal-delay-3">
+          <div class="prewedding-card">
+            <div class="prewedding-emoji">🌿</div>
+            <h3 class="prewedding-name">Mehendi</h3>
+            <p class="prewedding-date">December 12, 2026</p>
+            <p class="prewedding-time">3:00 PM — 7:00 PM</p>
+            <p class="prewedding-venue">Bride's Residence, Dehradun</p>
+          </div>
+          <div class="prewedding-card">
+            <div class="prewedding-emoji">🌼</div>
+            <h3 class="prewedding-name">Haldi</h3>
+            <p class="prewedding-date">December 13, 2026</p>
+            <p class="prewedding-time">10:00 AM — 1:00 PM</p>
+            <p class="prewedding-venue">Groom's Residence, Dehradun</p>
+          </div>
+          <div class="prewedding-card">
+            <div class="prewedding-emoji">🎶</div>
+            <h3 class="prewedding-name">Sangeet</h3>
+            <p class="prewedding-date">December 14, 2026</p>
+            <p class="prewedding-time">6:00 PM — 11:00 PM</p>
+            <p class="prewedding-venue">The Grand Ballroom, Dehradun</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== TRAVEL & STAY ===== -->
+    <section id="travel-section" class="section-pad">
+      <div class="container">
+        <p class="section-label reveal">Logistics</p>
+        <h2 class="section-title reveal reveal-delay-1">Travel & Stay</h2>
+        <p class="section-subtitle reveal reveal-delay-2">We've arranged everything for your comfort</p>
+
+        <div class="travel-grid">
+          <div class="travel-card reveal reveal-delay-1">
+            <div class="travel-card-icon">🚗</div>
+            <h3 class="travel-card-title">Transportation</h3>
+            <p class="travel-card-desc">
+              Complimentary shuttle service will be available from Dehradun Railway Station and Jolly Grant Airport to the venue. Pickup timings will be shared closer to the date.
+            </p>
+          </div>
+          <div class="travel-card reveal reveal-delay-2">
+            <div class="travel-card-icon">🏨</div>
+            <h3 class="travel-card-title">Accommodation</h3>
+            <p class="travel-card-desc">
+              Special rates have been arranged at Hotel Pacific & Resort, Rajpur Road. Please mention "Arjun & Priya Wedding" while booking for exclusive rates.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== RSVP / MESSAGE ===== -->
+    <section id="rsvp-section" class="section-pad">
+      <div class="container">
+        <p class="section-label reveal">Respond</p>
+        <h2 class="section-title reveal reveal-delay-1">RSVP & Well Wishes</h2>
+        <p class="section-subtitle reveal reveal-delay-2">Kindly let us know if you can make it, and leave us a message!</p>
+
+        <form class="rsvp-form reveal reveal-delay-3" id="rsvp-form">
+          <div class="form-group">
+            <label class="form-label" for="rsvp-name">Your Name</label>
+            <input type="text" id="rsvp-name" class="form-input" placeholder="Enter your full name" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rsvp-email">Email Address</label>
+            <input type="email" id="rsvp-email" class="form-input" placeholder="your@email.com" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="rsvp-attend">Attendance</label>
+              <select id="rsvp-attend" class="form-select" required>
+                <option value="">Select</option>
+                <option value="yes">Joyfully Attending ✨</option>
+                <option value="maybe">Might Attend 🤔</option>
+                <option value="no">Unable to Attend 😢</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rsvp-guests">Number of Guests</label>
+              <select id="rsvp-guests" class="form-select">
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5+ Guests</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rsvp-message">Your Message</label>
+            <textarea id="rsvp-message" class="form-textarea" placeholder="Write your wishes for the couple..." rows="4"></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn" id="rsvp-submit">Send Your Wishes</button>
+        </form>
+
+        <div class="rsvp-success" id="rsvp-success">
+          <p>💐 Thank you for your response! Your wishes mean the world to us.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="footer">
+      <div class="container">
+        <div class="ornament">
+          <span class="ornament-icon">✦</span>
+        </div>
+
+        <h2 class="footer-names">Arjun & Priya</h2>
+        <p class="footer-message">"And they lived happily ever after..."</p>
+        <p class="footer-hashtag">#ArjunWedsPrivya #ForeverBegins</p>
+
+        <div class="ornament ornament-sm">
+          <span class="ornament-icon">♡</span>
+        </div>
+
+        <p class="footer-credits">Made with love 💛</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
